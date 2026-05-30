@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Новый Мир — Программатор Желаний</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{
+  --deep:#04060F;--blue:#2563EB;--blue2:#3B82F6;
+  --violet:#7C3AED;--violet2:#8B5CF6;
+  --gold:#F59E0B;--gold2:#FCD34D;--cyan:#06B6D4;--green:#10B981;
+  --text:#E2E8F0;--muted:#64748B;--dim:#94A3B8;
+  --border:rgba(99,102,241,0.22);
+  --gv:0 0 20px rgba(124,58,237,0.45);
+  --gg:0 0 20px rgba(245,158,11,0.4);
+}
+html,body{font-family:'Exo 2',sans-serif;background:var(--deep);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse 80% 40% at 50% 0%,rgba(124,58,237,.14) 0%,transparent 60%),
+  radial-gradient(ellipse 60% 30% at 0% 50%,rgba(37,99,235,.09) 0%,transparent 50%),
+  radial-gradient(ellipse 60% 30% at 100% 80%,rgba(245,158,11,.07) 0%,transparent 50%);
+  pointer-events:none;z-index:0;}
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twk var(--d,3s) ease-in-out infinite var(--dl,0s);}
+@keyframes twk{0%,100%{opacity:.15;}50%{opacity:.9;}}
+
+/* ONBOARDING */
+.ob{position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,6,15,.97);backdrop-filter:blur(12px);}
+.ob.gone{display:none;}
+.ob-box{width:100%;max-width:390px;background:rgba(13,18,53,.96);border:1px solid rgba(139,92,246,.5);border-radius:24px;padding:32px 26px;text-align:center;box-shadow:0 0 70px rgba(124,58,237,.3);animation:fadeUp .5s ease;}
+.ob-logo{font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:4px;background:linear-gradient(135deg,var(--blue2),var(--violet2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:20px;}
+.ob-planet{font-size:62px;display:block;margin-bottom:14px;filter:drop-shadow(0 0 18px rgba(124,58,237,.7));animation:flt 4s ease-in-out infinite;}
+@keyframes flt{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.ob-title{font-family:'Orbitron',sans-serif;font-size:19px;font-weight:900;background:linear-gradient(135deg,#fff,var(--violet2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.3;margin-bottom:8px;}
+.ob-sub{font-size:13px;color:var(--dim);line-height:1.6;margin-bottom:26px;}
+.ob-lbl{font-size:10px;color:var(--dim);font-weight:700;letter-spacing:2px;text-transform:uppercase;text-align:left;margin-bottom:7px;display:block;}
+.ob-in{width:100%;background:rgba(4,6,15,.85);border:1px solid var(--border);border-radius:14px;padding:15px 18px;font-family:'Exo 2',sans-serif;font-size:17px;font-weight:700;color:var(--text);outline:none;text-align:center;letter-spacing:3px;transition:all .2s;margin-bottom:7px;}
+.ob-in:focus{border-color:rgba(139,92,246,.7);box-shadow:0 0 0 3px rgba(124,58,237,.14);}
+.ob-in::placeholder{color:var(--muted);letter-spacing:1px;font-weight:400;font-size:14px;}
+.ob-hint{font-size:11px;margin-bottom:22px;text-align:left;min-height:15px;color:var(--muted);}
+.ob-hint.err{color:#F87171;}.ob-hint.ok{color:#34D399;}
+.ob-btn{width:100%;padding:15px;border-radius:13px;background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff;font-family:'Exo 2',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;transition:all .2s;box-shadow:0 4px 24px rgba(124,58,237,.4);}
+.ob-btn:hover{transform:translateY(-2px);}
+.ob-btn:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+.ob-note{font-size:10px;color:var(--muted);margin-top:12px;line-height:1.6;}
+
+/* APP */
+.app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;max-width:480px;margin:0 auto;}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:rgba(4,6,15,.88);border-bottom:1px solid var(--border);backdrop-filter:blur(20px);position:sticky;top:0;z-index:100;}
+.logo{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;letter-spacing:3px;background:linear-gradient(135deg,var(--blue2),var(--violet2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hdr-r{display:flex;align-items:center;gap:8px;}
+.xpb{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.4);border-radius:20px;padding:4px 10px;font-size:11px;color:var(--gold2);font-weight:600;}
+.uchip{display:flex;align-items:center;gap:5px;background:rgba(17,24,56,.85);border:1px solid var(--border);border-radius:20px;padding:4px 10px;cursor:pointer;transition:border-color .2s;}
+.uchip:hover{border-color:rgba(139,92,246,.5);}
+.uav{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--blue));display:flex;align-items:center;justify-content:center;font-size:12px;}
+.uname{font-size:11px;font-weight:600;color:var(--text);max-width:75px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+.content{flex:1;overflow-y:auto;padding-bottom:80px;}
+
+.screen{display:none;padding:18px;animation:fadeUp .35s ease;}
+.screen.active{display:block;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(4,6,15,.96);border-top:1px solid var(--border);backdrop-filter:blur(20px);display:flex;z-index:100;padding:7px 0 11px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.ni{flex:0 0 60px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:5px 2px;border-radius:10px;transition:all .2s;opacity:.45;border:none;background:transparent;}
+.ni.on{opacity:1;}
+.nicon{font-size:17px;}
+.nlbl{font-size:8px;font-weight:600;letter-spacing:.3px;color:var(--dim);font-family:'Exo 2',sans-serif;}
+.ni.on .nlbl{color:var(--blue2);}
+.ndot{width:4px;height:4px;border-radius:50%;background:var(--blue2);margin:0 auto;opacity:0;}
+.ni.on .ndot{opacity:1;}
+
+/* COMMON */
+.card{background:rgba(13,18,53,.6);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:14px;}
+.card-v{box-shadow:var(--gv);border-color:rgba(139,92,246,.4);}
+.card-g{box-shadow:var(--gg);border-color:rgba(245,158,11,.35);}
+.stitle{font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:12px;}
+.h1{font-family:'Orbitron',sans-serif;font-size:17px;font-weight:700;background:linear-gradient(135deg,var(--text),var(--violet2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.3;margin-bottom:7px;}
+.sub{font-size:12px;color:var(--dim);line-height:1.5;margin-bottom:14px;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 22px;border-radius:12px;font-family:'Exo 2',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;border:none;width:100%;text-transform:uppercase;letter-spacing:1px;}
+.bp{background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff;box-shadow:0 4px 18px rgba(124,58,237,.4);}
+.bp:hover{transform:translateY(-1px);}
+.bg{background:linear-gradient(135deg,#92400E,var(--gold));color:#FEF3C7;box-shadow:0 4px 18px rgba(245,158,11,.3);}
+.bg:hover{transform:translateY(-1px);}
+.bo{background:transparent;border:1px solid var(--border);color:var(--dim);}
+.bo:hover{border-color:rgba(139,92,246,.5);color:var(--violet2);}
+.bsm{padding:7px 14px;font-size:11px;border-radius:8px;width:auto;}
+.pb{height:5px;background:rgba(255,255,255,.07);border-radius:5px;overflow:hidden;}
+.pf{height:100%;border-radius:5px;transition:width .6s ease;}
+.pblue{background:linear-gradient(90deg,var(--blue),var(--cyan));}
+.pgold{background:linear-gradient(90deg,var(--gold),var(--gold2));}
+.pviolet{background:linear-gradient(90deg,var(--violet),var(--violet2));}
+.pgreen{background:linear-gradient(90deg,var(--green),#34D399);}
+.fb{display:flex;align-items:center;justify-content:space-between;}
+.tg{color:var(--gold2);}.tv{color:var(--violet2);}.tb{color:var(--blue2);}
+.ifield{width:100%;background:rgba(4,6,15,.85);border:1px solid var(--border);border-radius:12px;padding:13px 15px;font-family:'Exo 2',sans-serif;font-size:14px;color:var(--text);resize:none;transition:border-color .2s;margin-bottom:11px;outline:none;}
+.ifield:focus{border-color:rgba(139,92,246,.6);}
+.ifield::placeholder{color:var(--muted);}
+.flbl{font-size:10px;color:var(--dim);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;display:block;}
+
+/* HOME */
+.greeting{font-size:20px;font-weight:700;font-family:'Orbitron',sans-serif;line-height:1.35;margin-bottom:18px;}
+.greeting span{background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.lvlcard{background:linear-gradient(135deg,rgba(37,99,235,.2),rgba(124,58,237,.2));border:1px solid rgba(139,92,246,.4);border-radius:20px;padding:22px;margin-bottom:14px;position:relative;overflow:hidden;}
+.lvlcard::after{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.13),transparent);}
+.lvlnum{font-family:'Orbitron',sans-serif;font-size:38px;font-weight:900;background:linear-gradient(135deg,#fff,var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+.xpr{display:flex;justify-content:space-between;align-items:center;margin:11px 0 7px;}
+.xpr span{font-size:11px;color:var(--dim);}
+.xpr strong{font-size:11px;font-weight:700;color:var(--gold2);}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px;}
+.sbox{background:rgba(13,18,53,.65);border:1px solid var(--border);border-radius:12px;padding:13px 8px;text-align:center;}
+.sval{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:700;}
+.slbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+.arow{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.arow:last-child{border-bottom:none;}
+.aico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.aico.b{background:rgba(37,99,235,.2);}.aico.g{background:rgba(245,158,11,.2);}.aico.v{background:rgba(124,58,237,.2);}
+.aname{font-size:13px;font-weight:600;color:var(--text);}
+.adesc{font-size:10px;color:var(--muted);}
+.axp{margin-left:auto;font-size:11px;font-weight:700;color:var(--gold2);white-space:nowrap;}
+
+/* WISHES */
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px;}
+.cb{background:rgba(13,18,53,.65);border:1px solid var(--border);border-radius:10px;padding:9px 5px;text-align:center;cursor:pointer;transition:all .2s;}
+.cb.sel{border-color:rgba(139,92,246,.7);background:rgba(124,58,237,.18);box-shadow:var(--gv);}
+.cico{font-size:19px;margin-bottom:3px;}
+.cname{font-size:8.5px;color:var(--dim);font-weight:600;}
+.cb.sel .cname{color:var(--violet2);}
+.wi{background:rgba(13,18,53,.65);border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:9px;display:flex;align-items:flex-start;gap:10px;transition:border-color .2s;animation:fadeUp .3s ease;}
+.wtag{font-size:9.5px;padding:3px 7px;border-radius:6px;font-weight:700;}
+.th{background:rgba(16,185,129,.18);color:#34D399;}
+.tf{background:rgba(245,158,11,.18);color:var(--gold2);}
+.ts{background:rgba(124,58,237,.18);color:var(--violet2);}
+.tm{background:rgba(37,99,235,.18);color:var(--blue2);}
+.tc{background:rgba(239,68,68,.18);color:#F87171;}
+.wf{display:none;}.wf.vis{display:block;animation:fadeUp .3s ease;}
+
+/* MAP */
+.maplvl{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.maplvl.r{flex-direction:row-reverse;}
+.mapnode{width:54px;height:54px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;}
+.mact{border-color:var(--gold);background:rgba(245,158,11,.14);box-shadow:0 0 18px rgba(245,158,11,.4);}
+.mdon{border-color:var(--blue2);background:rgba(37,99,235,.18);}
+.mlck{border-color:rgba(255,255,255,.09);background:rgba(255,255,255,.04);filter:grayscale(.8);}
+.minfo{background:rgba(13,18,53,.65);border:1px solid var(--border);border-radius:12px;padding:11px 13px;flex:1;}
+.mln{font-family:'Orbitron',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:1px;}
+.mln.a{color:var(--gold2);}.mln.d{color:var(--blue2);}.mln.l{color:var(--muted);}
+.mld{font-size:11px;color:var(--dim);margin-top:2px;}
+.mlr{font-size:10px;color:var(--muted);margin-top:5px;}
+
+/* TOWER */
+.tower-svg{width:100%;max-width:240px;margin:0 auto;display:block;}
+.twish{display:flex;align-items:center;gap:10px;padding:11px 13px;background:rgba(13,18,53,.65);border:1px solid var(--border);border-radius:11px;margin-bottom:8px;animation:fadeUp .4s ease;}
+.twish:hover{border-color:rgba(245,158,11,.3);}
+.twick{font-size:19px;flex-shrink:0;}
+.twtext{flex:1;font-size:13px;color:var(--text);}
+.twdate{font-size:10px;color:var(--muted);white-space:nowrap;}
+.twcount{font-family:'Orbitron',sans-serif;font-size:38px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--violet2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* QUESTS */
+.qtabs{display:flex;gap:7px;margin-bottom:14px;}
+.qtb{flex:1;padding:8px 4px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--dim);font-size:10px;font-weight:700;cursor:pointer;transition:all .2s;font-family:'Exo 2',sans-serif;text-transform:uppercase;letter-spacing:.5px;}
+.qtb.on{background:rgba(37,99,235,.18);border-color:rgba(59,130,246,.55);color:var(--blue2);}
+.qcard{background:rgba(13,18,53,.65);border:1px solid var(--border);border-radius:13px;padding:15px;margin-bottom:11px;transition:all .2s;}
+.qcard.done{opacity:.5;}
+.qtit{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.qdesc{font-size:11px;color:var(--dim);margin-bottom:9px;}
+.rb{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;}
+.rbx{background:rgba(245,158,11,.18);color:var(--gold2);}
+.rba{background:rgba(124,58,237,.18);color:var(--violet2);}
+.rbg{background:rgba(16,185,129,.18);color:#34D399;}
+
+/* GENESIS */
+.genav{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,rgba(37,99,235,.3),rgba(124,58,237,.5));border:2px solid rgba(139,92,246,.6);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;animation:genpulse 3s ease-in-out infinite;}
+@keyframes genpulse{0%,100%{box-shadow:0 0 28px rgba(124,58,237,.5);}50%{box-shadow:0 0 48px rgba(124,58,237,.8);}}
+@keyframes pulse2{0%,100%{opacity:1;}50%{opacity:.3;}}
+.cwin{background:rgba(4,6,15,.6);border:1px solid var(--border);border-radius:15px;padding:15px;overflow-y:auto;margin-bottom:0;scroll-behavior:smooth;height:calc(100vh - 340px);min-height:200px;}
+.cmsg{margin-bottom:11px;animation:fadeUp .3s ease;}
+.cmsg.u{display:flex;justify-content:flex-end;}
+.cmsg.a{display:flex;justify-content:flex-start;}
+.bub{max-width:85%;padding:10px 13px;border-radius:13px;font-size:12.5px;line-height:1.55;}
+.bu{background:linear-gradient(135deg,var(--violet),var(--blue));color:#fff;border-bottom-right-radius:3px;}
+.ba{background:rgba(13,18,53,.85);border:1px solid var(--border);color:var(--text);border-bottom-left-radius:3px;}
+.ainame{font-size:9.5px;color:var(--violet2);font-weight:700;margin-bottom:3px;letter-spacing:1px;font-family:'Orbitron',sans-serif;}
+.typing{display:flex;gap:4px;align-items:center;padding:5px 0;}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--violet2);animation:dp 1.2s ease-in-out infinite;}
+.dot:nth-child(2){animation-delay:.2s;}.dot:nth-child(3){animation-delay:.4s;}
+@keyframes dp{0%,100%{opacity:.25;transform:scale(.8);}50%{opacity:1;transform:scale(1.2);}}
+.cinrow{display:flex;gap:8px;}
+.cin{flex:1;background:rgba(4,6,15,.85);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-family:'Exo 2',sans-serif;font-size:13px;color:var(--text);outline:none;}
+.cin:focus{border-color:rgba(139,92,246,.6);}
+.cin::placeholder{color:var(--muted);}
+.snd{background:linear-gradient(135deg,var(--violet),var(--blue));border:none;border-radius:12px;width:45px;flex-shrink:0;cursor:pointer;font-size:17px;color:#fff;}
+.qqrow{display:flex;flex-wrap:nowrap;gap:6px;margin-bottom:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;flex-shrink:0;}
+.qqrow::-webkit-scrollbar{display:none;}
+.qqb{background:rgba(13,18,53,.65);border:1px solid var(--border);border-radius:20px;padding:5px 11px;font-size:10.5px;color:var(--dim);cursor:pointer;font-family:'Exo 2',sans-serif;white-space:nowrap;flex-shrink:0;}
+.qqb:hover{border-color:rgba(139,92,246,.5);color:var(--violet2);}
+
+/* ARTIFACTS */
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.art{background:rgba(13,18,53,.65);border:1px solid var(--border);border-radius:13px;padding:15px 8px;text-align:center;position:relative;transition:all .2s;cursor:pointer;}
+.art:hover{transform:translateY(-2px);}
+.art.locked{opacity:.35;filter:grayscale(.8);cursor:default;}
+.art.locked:hover{transform:none;}
+.artleg{border-color:rgba(245,158,11,.45);box-shadow:0 0 14px rgba(245,158,11,.2);}
+.artep{border-color:rgba(139,92,246,.45);box-shadow:0 0 14px rgba(124,58,237,.2);}
+.artico{font-size:30px;margin-bottom:7px;}
+.artn{font-size:10px;font-weight:600;color:var(--text);margin-bottom:3px;}
+.artr{font-size:8.5px;font-weight:700;letter-spacing:.8px;}
+.rc{color:var(--dim);}.rr{color:var(--blue2);}.re{color:var(--violet2);}.rl{color:var(--gold2);}
+.nbadge{position:absolute;top:-4px;right:-4px;background:var(--gold);color:#000;font-size:8px;font-weight:700;padding:2px 5px;border-radius:5px;}
+
+/* COMMUNITY */
+.mycard{background:linear-gradient(135deg,rgba(245,158,11,.11),rgba(124,58,237,.11));border:1px solid rgba(245,158,11,.4);border-radius:18px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden;}
+.mycard::before{content:'';position:absolute;top:-28px;right:-28px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.18),transparent);}
+.mytop{display:flex;align-items:center;gap:13px;margin-bottom:13px;}
+.myav{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--blue));border:2px solid rgba(245,158,11,.55);display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 14px rgba(245,158,11,.3);flex-shrink:0;}
+.mynick{font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;color:var(--gold2);letter-spacing:1px;}
+.mylvl{font-size:9.5px;color:var(--dim);font-family:'Orbitron',sans-serif;letter-spacing:1px;margin-top:2px;}
+.mydate{font-size:9.5px;color:var(--muted);margin-top:3px;}
+.myrnum{font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;color:var(--gold2);}
+.myrlbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.mystats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:11px;}
+.mystat{background:rgba(4,6,15,.4);border-radius:10px;padding:9px 5px;text-align:center;}
+.mysv{font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--text);}
+.mysl{font-size:8.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px;}
+.invcard{background:linear-gradient(135deg,rgba(37,99,235,.13),rgba(124,58,237,.13));border:1px solid rgba(139,92,246,.28);border-radius:15px;padding:17px;text-align:center;margin-bottom:14px;}
+.refcode{font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;letter-spacing:4px;color:var(--gold2);background:rgba(245,158,11,.09);border:1px solid rgba(245,158,11,.28);border-radius:10px;padding:9px 18px;display:inline-block;margin:9px 0;}
+.ri{display:flex;align-items:center;gap:10px;padding:11px 13px;background:rgba(13,18,53,.65);border:1px solid var(--border);border-radius:11px;margin-bottom:7px;animation:fadeUp .4s ease;}
+.ri.you{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.06);}
+.rnum{font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;width:24px;text-align:center;flex-shrink:0;}
+.rnum.g{color:#FFD700;}.rnum.s{color:#C0C0C0;}.rnum.b3{color:#CD7F32;}.rnum.me{color:var(--gold2);}
+.rav{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;border:1px solid var(--border);flex-shrink:0;}
+.rav.you{background:linear-gradient(135deg,var(--violet),var(--blue));border-color:rgba(245,158,11,.5);color:#fff;}
+.rinfo{flex:1;min-width:0;}
+.rname{font-size:12.5px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.rname.me{color:var(--gold2);}
+.rlvl{font-size:9.5px;color:var(--muted);font-family:'Orbitron',sans-serif;}
+.rxp{font-size:12.5px;font-weight:700;color:var(--gold2);font-family:'Orbitron',sans-serif;flex-shrink:0;}
+.rmed{font-size:15px;flex-shrink:0;}
+
+/* PROFILE */
+.prof-hero{background:linear-gradient(135deg,rgba(37,99,235,.2),rgba(124,58,237,.25));border:1px solid rgba(139,92,246,.45);border-radius:20px;padding:24px 20px;margin-bottom:14px;text-align:center;position:relative;overflow:hidden;}
+.prof-hero::before{content:'';position:absolute;top:-50px;right:-50px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.12),transparent);}
+.prof-av-big{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--blue));border:3px solid rgba(245,158,11,.6);display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px;box-shadow:0 0 24px rgba(245,158,11,.35);}
+.prof-nick{font-family:'Orbitron',sans-serif;font-size:18px;font-weight:900;color:var(--gold2);letter-spacing:1px;margin-bottom:3px;}
+.prof-lvl{font-size:11px;color:var(--violet2);font-family:'Orbitron',sans-serif;letter-spacing:2px;margin-bottom:14px;}
+.prof-xp-bar{background:rgba(255,255,255,.06);border-radius:8px;height:8px;overflow:hidden;margin-bottom:5px;}
+.prof-xp-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .8s ease;}
+.prof-xp-txt{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);}
+.pgrid4{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:14px;}
+.pstat{background:rgba(13,18,53,.7);border:1px solid var(--border);border-radius:12px;padding:14px 12px;display:flex;align-items:center;gap:10px;}
+.pstat-ico{font-size:22px;flex-shrink:0;}
+.pstat-val{font-family:'Orbitron',sans-serif;font-size:18px;font-weight:700;color:var(--text);}
+.pstat-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;}
+.lvl-steps{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.lvl-step{display:flex;align-items:center;gap:11px;padding:11px 13px;background:rgba(13,18,53,.6);border:1px solid var(--border);border-radius:11px;}
+.lvl-step.cur{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.07);}
+.lvl-step-num{font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.lsn-d{background:rgba(37,99,235,.25);color:var(--blue2);border:1px solid rgba(37,99,235,.4);}
+.lsn-c{background:rgba(245,158,11,.2);color:var(--gold2);border:1px solid rgba(245,158,11,.5);}
+.lsn-l{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid rgba(255,255,255,.08);}
+.lvl-step-name{font-size:12px;font-weight:700;color:var(--text);}
+.lvl-step-req{font-size:10px;color:var(--dim);margin-top:2px;}
+.srow{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.srow:last-child{border-bottom:none;}
+.srow-l{display:flex;align-items:center;gap:10px;}
+.srow-ico{font-size:18px;width:26px;text-align:center;}
+.srow-lbl{font-size:13px;font-weight:600;color:var(--text);}
+.srow-sub{font-size:10px;color:var(--muted);margin-top:1px;}
+.toggle{width:44px;height:24px;border-radius:12px;background:rgba(255,255,255,.1);position:relative;cursor:pointer;transition:background .25s;flex-shrink:0;border:none;}
+.toggle.on{background:var(--violet);}
+.toggle::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .25s;box-shadow:0 1px 4px rgba(0,0,0,.3);}
+.toggle.on::after{left:23px;}
+
+/* PREMIUM */
+.prem-hero{background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(124,58,237,.22));border:1px solid rgba(245,158,11,.45);border-radius:20px;padding:28px 20px;margin-bottom:16px;text-align:center;position:relative;overflow:hidden;}
+.prem-crown{font-size:52px;margin-bottom:10px;filter:drop-shadow(0 0 16px rgba(245,158,11,.7));display:block;}
+.prem-title{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;}
+.prem-sub{font-size:13px;color:var(--dim);line-height:1.6;margin-bottom:18px;}
+.prem-price{font-family:'Orbitron',sans-serif;font-size:30px;font-weight:900;color:var(--gold2);}
+.prem-period{font-size:12px;color:var(--muted);margin-bottom:16px;}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
+.plan{border:1px solid var(--border);border-radius:13px;padding:16px 12px;text-align:center;cursor:pointer;transition:all .2s;background:rgba(13,18,53,.6);}
+.plan.sel{border-color:rgba(245,158,11,.6);background:rgba(245,158,11,.09);box-shadow:0 0 18px rgba(245,158,11,.2);}
+.plan-name{font-size:11px;color:var(--dim);font-weight:600;margin-bottom:5px;text-transform:uppercase;letter-spacing:.8px;}
+.plan-price{font-family:'Orbitron',sans-serif;font-size:20px;font-weight:700;color:var(--text);}
+.plan-period{font-size:10px;color:var(--muted);}
+.plan-save{font-size:9.5px;font-weight:700;color:#34D399;margin-top:4px;}
+.feat-list{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;}
+.feat-row{display:flex;align-items:center;gap:10px;padding:10px 13px;background:rgba(13,18,53,.6);border:1px solid var(--border);border-radius:10px;}
+.feat-row.hi{border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.06);}
+.feat-ico{font-size:18px;flex-shrink:0;width:28px;text-align:center;}
+.feat-txt{font-size:12.5px;color:var(--text);}
+
+/* XP POPUP */
+.xp-pop{position:fixed;pointer-events:none;font-family:'Orbitron',sans-serif;font-size:14px;font-weight:700;color:var(--gold2);text-shadow:0 0 8px rgba(245,158,11,.6);z-index:9998;animation:xpFly 1.4s ease forwards;}
+@keyframes xpFly{0%{opacity:1;transform:translateY(0) scale(1);}100%{opacity:0;transform:translateY(-60px) scale(1.3);}}
+
+/* SHARE MODAL */
+.share-mod{position:fixed;inset:0;z-index:800;display:none;align-items:flex-end;justify-content:center;background:rgba(4,6,15,.8);backdrop-filter:blur(10px);}
+.share-mod.open{display:flex;}
+.share-box{width:100%;max-width:480px;background:rgba(13,18,53,.98);border:1px solid rgba(139,92,246,.4);border-radius:20px 20px 0 0;padding:24px 20px 32px;animation:slideUp .3s ease;}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.share-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.shbtn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;background:rgba(8,12,31,.7);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:all .2s;}
+.shbtn:hover{border-color:rgba(139,92,246,.5);}
+.shbtn span:first-child{font-size:24px;}
+.shbtn span:last-child{font-size:9.5px;color:var(--dim);font-weight:600;}
+
+/* NICK MODAL */
+.nmod{position:fixed;inset:0;z-index:800;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(4,6,15,.88);backdrop-filter:blur(12px);}
+.nmod.open{display:flex;}
+.nmod-card{width:100%;max-width:350px;background:rgba(13,18,53,.98);border:1px solid rgba(139,92,246,.5);border-radius:20px;padding:26px 22px;animation:fadeUp .3s ease;}
+
+/* TOAST */
+#toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:rgba(13,18,53,.98);border:1px solid rgba(139,92,246,.5);color:var(--text);padding:9px 18px;border-radius:11px;font-size:12.5px;z-index:9999;transition:opacity .3s;white-space:nowrap;opacity:0;pointer-events:none;max-width:320px;text-align:center;}
+
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(99,102,241,.3);border-radius:3px;}
+</style>
+</head>
+<body>
+<div class="stars" id="starsEl"></div>
+
+<!-- ONBOARDING -->
+<div class="ob" id="ob">
+  <div class="ob-box">
+    <div class="ob-logo">&#10022; НОВЫЙ МИР &#10022;</div>
+    <span class="ob-planet">&#127756;</span>
+    <div class="ob-title">Добро пожаловать,<br>Путешественник</div>
+    <div class="ob-sub">Введи свой ник — так тебя увидят все участники и найдут в рейтинге</div>
+    <label class="ob-lbl">Твой ник</label>
+    <input class="ob-in" id="obIn" type="text" maxlength="18" placeholder="Введи ник..." autocomplete="off"
+      oninput="chkNick()" onkeypress="if(event.key==='Enter')startApp()"/>
+    <div class="ob-hint" id="obHint">От 3 до 18 символов — буквы, цифры и _</div>
+    <button class="ob-btn" id="obBtn" onclick="startApp()" disabled>&#128640; Начать путешествие</button>
+    <div class="ob-note">Твой ник виден всем участникам в рейтинге Нового Мира</div>
+  </div>
+</div>
+
+<!-- NICK MODAL -->
+<div class="nmod" id="nmod">
+  <div class="nmod-card">
+    <div style="font-family:Orbitron,sans-serif;font-size:14px;font-weight:700;color:var(--text);letter-spacing:2px;margin-bottom:4px;">Изменить ник</div>
+    <div style="font-size:12px;color:var(--dim);margin-bottom:18px;">Новый ник сразу отобразится в рейтинге</div>
+    <label class="flbl">Новый ник</label>
+    <input class="ifield" id="nmodIn" type="text" maxlength="18" placeholder="Введи новый ник..."
+      style="margin-bottom:7px;" oninput="chkNmod()"/>
+    <div style="font-size:10.5px;color:var(--muted);margin-bottom:14px;" id="nmodHint">От 3 до 18 символов</div>
+    <button class="btn bp" id="nmodSave" onclick="saveNick()" style="margin-bottom:9px;" disabled>Сохранить</button>
+    <button class="btn bo" onclick="closeNmod()">Отмена</button>
+  </div>
+</div>
+
+<!-- SHARE MODAL -->
+<div class="share-mod" id="shareMod" onclick="if(event.target===this)closeShare()">
+  <div class="share-box">
+    <div style="font-family:Orbitron,sans-serif;font-size:14px;font-weight:700;color:var(--text);letter-spacing:2px;text-align:center;margin-bottom:4px;">Поделиться</div>
+    <div style="font-size:12px;color:var(--dim);text-align:center;margin-bottom:18px;" id="shareTxt"></div>
+    <div class="share-grid">
+      <div class="shbtn" onclick="doShare('telegram')"><span>&#128526;</span><span>Telegram</span></div>
+      <div class="shbtn" onclick="doShare('vk')"><span>&#128142;</span><span>ВКонтакте</span></div>
+      <div class="shbtn" onclick="doShare('whatsapp')"><span>&#128241;</span><span>WhatsApp</span></div>
+      <div class="shbtn" onclick="doShare('copy')"><span>&#128203;</span><span>Копировать</span></div>
+    </div>
+    <button class="btn bo" onclick="closeShare()">Закрыть</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- APP -->
+<div class="app" id="app" style="display:none;">
+  <div class="hdr">
+    <div class="logo">НОВЫЙ МИР</div>
+    <div class="hdr-r">
+      <div class="xpb" id="hXP">&#9889; 2 450 XP</div>
+      <div class="uchip" onclick="openNmod()" title="Изменить ник">
+        <div class="uav" id="hAv">&#11088;</div>
+        <div class="uname" id="hNick">...</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content" id="content">
+
+    <!-- HOME -->
+    <div class="screen active" id="screen-home">
+      <div class="greeting">Добро пожаловать,<br><span id="gNick">Путешественник</span> &#127756;</div>
+      <div class="lvlcard">
+        <div style="font-family:Orbitron,sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--gold2);margin-bottom:3px;">УРОВЕНЬ ДОСТУПА</div>
+        <div class="lvlnum">01</div>
+        <div style="color:var(--gold2);font-family:Orbitron,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;margin-top:3px;">ПУТЕШЕСТВЕННИК</div>
+        <div class="xpr"><span>Опыт</span><strong id="xprVal">2 450 / 5 000 XP</strong></div>
+        <div class="pb"><div class="pf pgold" style="width:49%" id="xprBar"></div></div>
+        <div class="xpr" style="margin-top:7px;"><span style="font-size:10px;">До Уровня 2 — Искатель</span><strong style="font-size:10px;" id="xprLeft">+2 550 XP</strong></div>
+      </div>
+      <div class="sgrid">
+        <div class="sbox"><div class="sval tg" id="hWC">3</div><div class="slbl">Желания</div></div>
+        <div class="sbox"><div class="sval tb" id="hQC">0</div><div class="slbl">Квестов</div></div>
+        <div class="sbox"><div class="sval tv">5</div><div class="slbl">Артефакты</div></div>
+      </div>
+      <div class="stitle">Последние достижения</div>
+      <div class="card">
+        <div class="arow"><div class="aico g">&#11088;</div><div><div class="aname">Первый свет</div><div class="adesc">Создано первое желание</div></div><div class="axp">+150 XP</div></div>
+        <div class="arow"><div class="aico b">&#128640;</div><div><div class="aname">Начало пути</div><div class="adesc">Выполнен первый квест</div></div><div class="axp">+200 XP</div></div>
+        <div class="arow"><div class="aico v">&#128302;</div><div><div class="aname">Голос вселенной</div><div class="adesc">Первый диалог с Генезисом</div></div><div class="axp">+100 XP</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px;">
+        <button class="btn bp" onclick="go('wishes')">&#10024; Желания</button>
+        <button class="btn bg" onclick="go('tower')">&#127984; Башня</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px;">
+        <button class="btn bp" onclick="go('quests')">&#9876; Квесты</button>
+        <button class="btn bp" onclick="go('map')">&#128506; Карта</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px;">
+        <button class="btn bp" onclick="go('artifacts')">&#127775; Артефакты</button>
+        <button class="btn bp" onclick="go('genesis')">&#129302; Генезис</button>
+      </div>
+      <button class="btn bg" onclick="go('premium')">&#128081; Открыть Premium</button>
+    </div>
+
+    <!-- WISHES -->
+    <div class="screen" id="screen-wishes">
+      <div class="h1">Программатор Желаний</div>
+      <div class="sub">Превращай мечты в реальность через осознанные цели</div>
+      <button class="btn bg" onclick="toggleWF()" id="addWBtn" style="margin-bottom:14px;">&#10022; Создать новое желание</button>
+      <div class="wf" id="wishForm">
+        <div class="card card-v" style="margin-bottom:14px;">
+          <div class="stitle">Выбери категорию</div>
+          <div class="cgrid">
+            <div class="cb sel" onclick="selCat(this,'Здоровье')"><div class="cico">&#128154;</div><div class="cname">Здоровье</div></div>
+            <div class="cb" onclick="selCat(this,'Финансы')"><div class="cico">&#128176;</div><div class="cname">Финансы</div></div>
+            <div class="cb" onclick="selCat(this,'Отношения')"><div class="cico">&#10084;</div><div class="cname">Отношения</div></div>
+            <div class="cb" onclick="selCat(this,'Творчество')"><div class="cico">&#127912;</div><div class="cname">Творчество</div></div>
+            <div class="cb" onclick="selCat(this,'Саморазвитие')"><div class="cico">&#129504;</div><div class="cname">Саморазвитие</div></div>
+            <div class="cb" onclick="selCat(this,'Миссия')"><div class="cico">&#127775;</div><div class="cname">Миссия</div></div>
+          </div>
+          <label class="flbl">Твоё желание</label>
+          <textarea class="ifield" id="wTxt" rows="3" placeholder="Опиши своё желание..."></textarea>
+          <label class="flbl">Конкретная цель</label>
+          <textarea class="ifield" id="wGoal" rows="2" placeholder="Измеримая цель..."></textarea>
+          <label class="flbl">Первый шаг сегодня</label>
+          <textarea class="ifield" id="wStep" rows="2" placeholder="Что сделаешь прямо сейчас?"></textarea>
+          <button class="btn bp" onclick="addWish()" style="margin-bottom:8px;">&#127775; Зафиксировать желание</button>
+          <button class="btn bo" onclick="toggleWF()">Отмена</button>
+        </div>
+      </div>
+      <div class="stitle">Мои желания (<span id="wCount">3</span>)</div>
+      <div id="wishList">
+        <div class="wi"><div style="flex:1;"><span class="wtag th">Здоровье</span><div style="font-size:13px;font-weight:600;color:var(--text);margin-top:6px;">Пробегать 5 км без остановки</div><div style="font-size:11px;color:var(--dim);margin-top:3px;">&#8594; Начать с 20-минутной прогулки</div></div><div style="font-size:18px;cursor:pointer;" onclick="togWD(this)">&#9634;</div></div>
+        <div class="wi"><div style="flex:1;"><span class="wtag tf">Финансы</span><div style="font-size:13px;font-weight:600;color:var(--text);margin-top:6px;">Создать пассивный доход $500/мес</div><div style="font-size:11px;color:var(--dim);margin-top:3px;">&#8594; Изучить 3 варианта инвестиций</div></div><div style="font-size:18px;cursor:pointer;" onclick="togWD(this)">&#9634;</div></div>
+        <div class="wi" style="opacity:.55;"><div style="flex:1;"><span class="wtag ts">Саморазвитие</span><div style="font-size:13px;font-weight:600;color:var(--text);margin-top:6px;">Читать 30 минут каждый день</div><div style="font-size:11px;color:var(--dim);margin-top:3px;">&#8594; Выбрать первую книгу из списка</div></div><div style="font-size:18px;cursor:pointer;" onclick="togWD(this)">&#9989;</div></div>
+      </div>
+    </div>
+
+    <!-- TOWER -->
+    <div class="screen" id="screen-tower">
+      <div class="h1">Башня Желаний</div>
+      <div class="sub">Место силы — здесь хранятся желания всех путешественников</div>
+      <div style="text-align:center;padding:14px 0 8px;">
+        <svg viewBox="0 0 200 220" class="tower-svg">
+          <defs>
+            <radialGradient id="tg" cx="50%" cy="100%" r="60%"><stop offset="0%" stop-color="rgba(245,158,11,0.45)"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+            <filter id="glow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <ellipse cx="100" cy="210" rx="70" ry="10" fill="url(#tg)" opacity=".8"/>
+          <rect x="55" y="158" width="90" height="52" rx="5" fill="rgba(37,99,235,0.28)" stroke="rgba(99,102,241,0.55)" stroke-width="1.2"/>
+          <rect x="65" y="98" width="70" height="65" rx="5" fill="rgba(37,99,235,0.38)" stroke="rgba(99,102,241,0.65)" stroke-width="1.2"/>
+          <rect x="76" y="53" width="48" height="50" rx="5" fill="rgba(37,99,235,0.48)" stroke="rgba(99,102,241,0.75)" stroke-width="1.2"/>
+          <polygon points="100,8 122,53 78,53" fill="rgba(245,158,11,0.65)" stroke="rgba(245,158,11,0.95)" stroke-width="1"/>
+          <rect x="74" y="170" width="14" height="18" rx="3" fill="rgba(99,102,241,0.7)"/>
+          <rect x="96" y="170" width="14" height="18" rx="3" fill="rgba(99,102,241,0.5)"/>
+          <rect x="112" y="170" width="14" height="18" rx="3" fill="rgba(99,102,241,0.6)"/>
+          <rect x="77" y="110" width="12" height="14" rx="3" fill="rgba(245,158,11,0.65)"/>
+          <rect x="94" y="110" width="12" height="14" rx="3" fill="rgba(245,158,11,0.85)"/>
+          <rect x="111" y="110" width="12" height="14" rx="3" fill="rgba(245,158,11,0.55)"/>
+          <rect x="87" y="63" width="11" height="13" rx="2" fill="rgba(245,158,11,0.9)" filter="url(#glow)"/>
+          <rect x="102" y="63" width="11" height="13" rx="2" fill="rgba(245,158,11,0.7)"/>
+          <text x="100" y="31" text-anchor="middle" font-size="17" fill="rgba(245,158,11,0.95)" filter="url(#glow)">&#10022;</text>
+          <circle cx="38" cy="92" r="2.5" fill="rgba(245,158,11,0.6)"/><circle cx="162" cy="76" r="2" fill="rgba(99,102,241,0.8)"/>
+          <circle cx="32" cy="142" r="1.5" fill="rgba(245,158,11,0.5)"/><circle cx="168" cy="126" r="1.5" fill="rgba(99,102,241,0.6)"/>
+        </svg>
+      </div>
+      <div class="card card-g" style="text-align:center;margin-bottom:14px;">
+        <div style="font-family:Orbitron,sans-serif;font-size:10px;color:var(--muted);letter-spacing:3px;margin-bottom:7px;">ЖЕЛАНИЙ РАЗМЕЩЕНО</div>
+        <div class="twcount" id="twCount">1 247</div>
+        <div style="font-size:11px;color:var(--dim);margin-top:5px;">путешественниками по всему миру</div>
+      </div>
+      <button class="btn bg" onclick="addToTower()" style="margin-bottom:14px;">&#10022; Разместить желание в Башне</button>
+      <div class="stitle">Мои желания в Башне (<span id="twLC">3</span>)</div>
+      <div id="towerList">
+        <div class="twish"><div class="twick">&#128154;</div><div class="twtext">Пробегать 5 км без остановки</div><div class="twdate">26 мая</div></div>
+        <div class="twish"><div class="twick">&#128176;</div><div class="twtext">Создать пассивный доход</div><div class="twdate">25 мая</div></div>
+        <div class="twish"><div class="twick">&#129504;</div><div class="twtext">Читать каждый день</div><div class="twdate">24 мая</div></div>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="screen" id="screen-map">
+      <div class="h1">Карта Путешествия</div>
+      <div class="sub">Корабль Странствий — твой путь в Новый Мир</div>
+      <div class="card card-g" style="text-align:center;padding:22px;margin-bottom:18px;">
+        <div style="font-size:46px;margin-bottom:8px;filter:drop-shadow(0 0 18px rgba(245,158,11,0.55));">&#128640;</div>
+        <div style="font-family:Orbitron,sans-serif;font-size:12px;color:var(--gold2);letter-spacing:2px;font-weight:700;">КОРАБЛЬ СТРАНСТВИЙ</div>
+        <div style="font-size:11px;color:var(--dim);margin-top:5px;">Уровень 1 — Путешественник</div>
+        <div class="pb" style="margin-top:11px;"><div class="pf pgold" style="width:25%"></div></div>
+        <div style="font-size:10px;color:var(--muted);margin-top:5px;">25% пути к Уровню 2</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="maplvl"><div class="minfo"><div class="mln d">Уровень 1</div><div class="mld">Путешественник</div><div class="mlr" style="color:var(--blue2);">&#10003; Завершён</div></div><div class="mapnode mdon">&#127807;</div><div style="flex:1;"></div></div>
+        <div class="maplvl r"><div style="flex:1;"></div><div class="mapnode mact">&#11088;</div><div class="minfo" style="text-align:right;"><div class="mln a">Уровень 2</div><div class="mld">Искатель</div><div class="mlr">1 друг + 7 квестов + подписка</div></div></div>
+        <div class="maplvl"><div class="minfo"><div class="mln l">Уровень 3</div><div class="mld">Созидатель</div><div class="mlr">&#128274; Расширенные квесты + Генезис Pro</div></div><div class="mapnode mlck">&#128302;</div><div style="flex:1;"></div></div>
+        <div class="maplvl r"><div style="flex:1;"></div><div class="mapnode mlck">&#127984;</div><div class="minfo" style="text-align:right;"><div class="mln l">Уровень 4</div><div class="mld">Архитектор</div><div class="mlr">&#128274; Закрытые события + Метавселенная</div></div></div>
+      </div>
+      <div class="stitle" style="margin-top:18px;">Прогресс до Уровня 2</div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <span style="font-size:12px;color:var(--text);">&#129309; Пригласить друга</span>
+          <span style="font-size:11px;color:var(--muted);" id="map_inv">0 / 1</span>
+        </div>
+        <div class="pb" style="margin-bottom:12px;"><div class="pf pviolet" style="width:0%" id="mapInvBar"></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <span style="font-size:12px;color:var(--text);">&#9876; Выполнить квесты</span>
+          <span style="font-size:11px;color:var(--muted);" id="map_q">0 / 7</span>
+        </div>
+        <div class="pb" style="margin-bottom:12px;"><div class="pf pblue" id="mapQBar" style="width:0%"></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <span style="font-size:12px;color:var(--text);">&#128081; Активировать Premium</span>
+          <span style="font-size:11px;color:var(--muted);" id="map_prem">Нет</span>
+        </div>
+        <div class="pb" style="margin-bottom:14px;"><div class="pf pgold" id="mapPremBar" style="width:0%"></div></div>
+        <button class="btn bg" onclick="go('premium')">&#128081; Открыть Premium</button>
+      </div>
+      </div>
+    </div>
+
+    <!-- QUESTS -->
+    <div class="screen" id="screen-quests">
+      <div class="h1">Квесты</div>
+      <div class="sub">Выполняй задания и открывай новые возможности</div>
+      <div class="qtabs">
+        <button class="qtb on" onclick="swQt(this,'qd')">Ежедневные</button>
+        <button class="qtb" onclick="swQt(this,'qw')">Еженедельные</button>
+        <button class="qtb" onclick="swQt(this,'qs')">Особые</button>
+      </div>
+      <div id="qd">
+        <div class="qcard"><div class="qtit">&#127749; Утренняя практика</div><div class="qdesc">Выполни одно действие из плана развития до 10:00</div><div class="pb" style="margin-bottom:8px;"><div class="pf pblue" style="width:0%"></div></div><div class="fb"><div style="display:flex;gap:6px;"><span class="rb rbx">&#9889; +50 XP</span></div><button class="btn bp bsm" onclick="doneQ(this,50)">Начать</button></div></div>
+        <div class="qcard"><div class="qtit">&#128221; Рефлексия дня</div><div class="qdesc">Запиши 3 вещи, за которые ты благодарен сегодня</div><div class="pb" style="margin-bottom:8px;"><div class="pf pblue" style="width:60%"></div></div><div class="fb"><div style="display:flex;gap:6px;"><span class="rb rbx">&#9889; +75 XP</span></div><button class="btn bp bsm" onclick="doneQ(this,75)">Завершить</button></div></div>
+        <div class="qcard"><div class="qtit">&#127774; Медитация 10 минут</div><div class="qdesc">Практикуй осознанность — 10 минут тишины и концентрации</div><div class="pb" style="margin-bottom:8px;"><div class="pf pblue" style="width:0%"></div></div><div class="fb"><div style="display:flex;gap:6px;"><span class="rb rbx">&#9889; +60 XP</span><span class="rb rbg">+Здоровье</span></div><button class="btn bp bsm" onclick="doneQ(this,60)">Начать</button></div></div>
+        <div class="qcard done"><div class="fb" style="margin-bottom:5px;"><div class="qtit">&#10024; Программирование желания</div><div style="font-size:18px;">&#9989;</div></div><div class="qdesc" style="margin-bottom:0;">Создать новое желание в программаторе</div><div style="display:flex;gap:6px;margin-top:7px;"><span class="rb rbx">&#9889; +100 XP</span><span class="rb rba">&#128302; Артефакт</span></div></div>
+      </div>
+      <div id="qw" style="display:none;">
+        <div class="qcard"><div class="qtit">&#129309; Пригласи исследователя</div><div class="qdesc">Пригласи 1 друга присоединиться к Новому Миру</div><div class="pb" style="margin-bottom:8px;"><div class="pf pviolet" style="width:0%"></div></div><div class="fb"><div style="display:flex;gap:6px;"><span class="rb rbx">&#9889; +500 XP</span><span class="rb rba">&#11088; Редкий арт</span></div><button class="btn bp bsm" onclick="go('community')">Пригласить</button></div></div>
+        <div class="qcard"><div class="qtit">&#128506; Первый поход</div><div class="qdesc">Выполни 7 ежедневных квестов подряд</div><div class="pb" style="margin-bottom:8px;"><div class="pf pviolet" id="pohodBar" style="width:0%"></div></div><div class="fb"><div style="display:flex;gap:6px;"><span class="rb rbx">&#9889; +1000 XP</span></div><div style="font-size:11px;color:var(--dim);" id="pohodTxt">0 из 7 дней</div></div></div>
+      </div>
+      <div id="qs" style="display:none;">
+        <div class="card" style="text-align:center;padding:28px 18px;border-style:dashed;border-color:rgba(245,158,11,.3);">
+          <div style="font-size:36px;margin-bottom:12px;">&#127775;</div>
+          <div style="font-family:Orbitron,sans-serif;font-size:12px;color:var(--gold2);letter-spacing:2px;margin-bottom:8px;">СКОРО</div>
+          <div style="font-size:12px;color:var(--dim);margin-bottom:14px;">Специальные события доступны с Уровня 2 — Искатель</div>
+          <button class="btn bg" onclick="go('premium')">&#128081; Открыть Premium</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GENESIS -->
+    <div class="screen" id="screen-genesis">
+
+      <!-- Шапка Генезиса -->
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+        <div class="genav">&#129302;</div>
+        <div style="flex:1;">
+          <div style="font-family:Orbitron,sans-serif;font-size:13px;font-weight:700;background:linear-gradient(135deg,var(--blue2),var(--violet2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">ГЕНЕЗИС</div>
+          <div style="font-size:10px;color:var(--dim);margin-top:2px;">ИИ-проводник · Claude AI · отвечает на всё</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <div style="width:7px;height:7px;border-radius:50%;background:#34D399;animation:pulse2 2s infinite;flex-shrink:0;"></div>
+          <span style="font-size:10px;color:#34D399;font-weight:600;white-space:nowrap;">онлайн</span>
+        </div>
+      </div>
+
+      <!-- Быстрые вопросы — горизонтальный скролл -->
+      <div class="qqrow" id="qqrow">
+        <button class="qqb" onclick="sendQ('Как мне перейти на Уровень 2?')">🎯 Уровень 2</button>
+        <button class="qqb" onclick="sendQ('Помоги сформулировать моё главное желание в конкретную цель')">✨ Цель</button>
+        <button class="qqb" onclick="sendQ('Что мне сделать прямо сейчас для развития?')">🚀 Что делать?</button>
+        <button class="qqb" onclick="sendQ('Расскажи про метавселенную Корабль Странствий')">🌌 Метавселенная</button>
+        <button class="qqb" onclick="sendQ('Как Башня Желаний помогает исполнять мечты?')">🏰 Башня</button>
+        <button class="qqb" onclick="sendQ('Как составить план личного развития на месяц?')">📋 План</button>
+        <button class="qqb" onclick="sendQ('Как преодолеть прокрастинацию и начать действовать?')">⚡ Прокрастинация</button>
+        <button class="qqb" onclick="sendQ('Что такое квантовые намерения?')">🔮 Намерения</button>
+      </div>
+
+      <!-- Окно чата -->
+      <div class="cwin" id="chatWin">
+        <div class="cmsg a"><div><div class="ainame">ГЕНЕЗИС</div><div class="bub ba">Привет! Я Генезис — настоящий ИИ-проводник Нового Мира 🤖✨<br><br>Отвечаю на любые вопросы о развитии, помогаю формулировать желания и строить путь к целям. Спрашивай!</div></div></div>
+      </div>
+
+
+
+    </div>
+
+    <!-- ARTIFACTS -->
+    <div class="screen" id="screen-artifacts">
+      <div class="h1">Артефакты</div>
+      <div class="sub">Коллекция наград и достижений твоего пути</div>
+      <div class="card card-g" style="text-align:center;margin-bottom:18px;padding:18px;">
+        <div style="font-size:10px;color:var(--muted);font-family:Orbitron,sans-serif;letter-spacing:3px;margin-bottom:7px;">КОЛЛЕКЦИЯ</div>
+        <div style="font-family:Orbitron,sans-serif;font-size:28px;font-weight:900;color:var(--gold2);">5 <span style="font-size:13px;color:var(--muted);">/ 48</span></div>
+        <div style="font-size:11px;color:var(--dim);margin-top:4px;">артефактов собрано</div>
+        <div class="pb" style="margin-top:10px;"><div class="pf pgold" style="width:10.4%"></div></div>
+      </div>
+      <div class="stitle">Полученные</div>
+      <div class="agrid" style="margin-bottom:18px;">
+        <div class="art artleg"><div class="nbadge">NEW</div><div class="artico">&#127775;</div><div class="artn">Первый свет</div><div class="artr rl">Легендарный</div></div>
+        <div class="art artep"><div class="artico">&#128640;</div><div class="artn">Старт</div><div class="artr re">Эпик</div></div>
+        <div class="art"><div class="artico">&#128214;</div><div class="artn">Читатель</div><div class="artr rr">Редкий</div></div>
+        <div class="art"><div class="artico">&#128172;</div><div class="artn">Голос</div><div class="artr rr">Редкий</div></div>
+        <div class="art"><div class="artico">&#127919;</div><div class="artn">Цель</div><div class="artr rc">Обычный</div></div>
+      </div>
+      <button class="btn bp" style="margin-bottom:18px;" onclick="openShare('Смотри мои артефакты в Новом Мире! Уже 5 из 48 &#127775;')">&#128228; Поделиться коллекцией</button>
+      <div class="stitle">Закрытые</div>
+      <div class="agrid">
+        <div class="art locked artep"><div class="artico">&#128302;</div><div class="artn">Созидатель</div><div class="artr re">Эпик · LVL3</div></div>
+        <div class="art locked artleg"><div class="artico">&#127984;</div><div class="artn">Архитектор</div><div class="artr rl">Легенд · LVL4</div></div>
+        <div class="art locked artleg"><div class="artico">&#127756;</div><div class="artn">Метаид</div><div class="artr rl">Легенд · LVL4</div></div>
+        <div class="art locked"><div class="artico">&#9876;</div><div class="artn">Воин</div><div class="artr rr">Редкий</div></div>
+        <div class="art locked artep"><div class="artico">&#129419;</div><div class="artn">Трансформ.</div><div class="artr re">Эпик</div></div>
+        <div class="art locked artleg"><div class="artico">&#128081;</div><div class="artn">Монарх</div><div class="artr rl">Легенд.</div></div>
+        <div class="art locked"><div class="artico">&#128142;</div><div class="artn">Кристалл</div><div class="artr rr">Редкий</div></div>
+        <div class="art locked artep"><div class="artico">&#127775;</div><div class="artn">Созвездие</div><div class="artr re">Эпик</div></div>
+        <div class="art locked artleg"><div class="artico">&#128081;</div><div class="artn">Монарх II</div><div class="artr rl">Легенд.</div></div>
+      </div>
+    </div>
+
+    <!-- COMMUNITY -->
+    <div class="screen" id="screen-community">
+      <div class="h1">Сообщество</div>
+      <div class="sub">Твой ник виден всем участникам Нового Мира</div>
+      <div class="stitle">Моя карточка</div>
+      <div class="mycard">
+        <div class="mytop">
+          <div class="myav" id="myAv">&#11088;</div>
+          <div style="flex:1;">
+            <div class="mynick" id="myNick">...</div>
+            <div class="mylvl">ПУТЕШЕСТВЕННИК &#183; LVL 1</div>
+            <div class="mydate">В пути с 26 мая 2026</div>
+          </div>
+          <div>
+            <div class="myrnum" id="myRN">#42</div>
+            <div class="myrlbl">в рейтинге</div>
+          </div>
+        </div>
+        <div class="mystats">
+          <div class="mystat"><div class="mysv tg" id="myXPS">2 450</div><div class="mysl">XP</div></div>
+          <div class="mystat"><div class="mysv tb" id="myQS">0</div><div class="mysl">Квестов</div></div>
+          <div class="mystat"><div class="mysv tv" id="myWS">3</div><div class="mysl">Желания</div></div>
+        </div>
+        <button class="btn bo" style="margin-top:11px;font-size:11px;padding:8px;" onclick="openNmod()">&#9998; Изменить ник</button>
+      </div>
+      <div class="invcard">
+        <div style="font-size:28px;margin-bottom:7px;">&#127756;</div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:5px;">Приглашай друзей</div>
+        <div style="font-size:11px;color:var(--dim);margin-bottom:9px;">+500 XP за каждого нового путешественника</div>
+        <div class="refcode" id="refCode">NM-????</div>
+        <button class="btn bg" style="margin-top:8px;" onclick="openShare('Новый Мир — присоединяйся к путешествию!')">&#128228; Поделиться ссылкой</button>
+      </div>
+      <div class="stitle">Рейтинг путешественников</div>
+      <div id="lb"></div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="screen" id="screen-profile">
+      <div class="h1">Мой профиль</div>
+      <div class="sub">Твой путь в Новом Мире</div>
+      <div class="prof-hero">
+        <div class="prof-av-big" id="profAv">&#11088;</div>
+        <div class="prof-nick" id="profNick">...</div>
+        <div class="prof-lvl">ПУТЕШЕСТВЕННИК · УРОВЕНЬ 1</div>
+        <div style="font-size:11px;color:var(--dim);margin-top:4px;">Место в рейтинге: <span style="color:var(--gold2);font-weight:700;" id="profRank">#42</span></div>
+        <div class="prof-xp-bar"><div class="prof-xp-fill" id="profBar" style="width:49%"></div></div>
+        <div class="prof-xp-txt"><span id="profXpC">2 450 XP</span><span>5 000 XP</span></div>
+      </div>
+      <div class="stitle">Статистика</div>
+      <div class="pgrid4">
+        <div class="pstat"><div class="pstat-ico">&#9889;</div><div><div class="pstat-val tg" id="profXpV">2 450</div><div class="pstat-lbl">Очков XP</div></div></div>
+        <div class="pstat"><div class="pstat-ico">&#9876;</div><div><div class="pstat-val tb" id="profQV">0</div><div class="pstat-lbl">Квестов</div></div></div>
+        <div class="pstat"><div class="pstat-ico">&#10024;</div><div><div class="pstat-val tv" id="profWV">3</div><div class="pstat-lbl">Желаний</div></div></div>
+        <div class="pstat"><div class="pstat-ico">&#127775;</div><div><div class="pstat-val" style="color:#34D399;">5</div><div class="pstat-lbl">Артефактов</div></div></div>
+      </div>
+      <div class="stitle">Путь развития</div>
+      <div class="lvl-steps">
+        <div class="lvl-step"><div class="lvl-step-num lsn-d">&#10003;</div><div style="flex:1;"><div class="lvl-step-name">&#127807; Уровень 1 — Путешественник</div><div class="lvl-step-req">Регистрация &#183; Первое желание</div></div></div>
+        <div class="lvl-step cur"><div class="lvl-step-num lsn-c">2</div><div style="flex:1;"><div class="lvl-step-name">&#11088; Уровень 2 — Искатель</div><div class="lvl-step-req">1 друг &#183; 7 квестов &#183; Подписка</div></div><button class="btn bg bsm" onclick="go('premium')" style="flex-shrink:0;">Открыть</button></div>
+        <div class="lvl-step"><div class="lvl-step-num lsn-l">3</div><div style="flex:1;"><div class="lvl-step-name">&#128302; Уровень 3 — Созидатель</div><div class="lvl-step-req">&#128274; Расширенные квесты &#183; Генезис Pro</div></div></div>
+        <div class="lvl-step"><div class="lvl-step-num lsn-l">4</div><div style="flex:1;"><div class="lvl-step-name">&#127984; Уровень 4 — Архитектор</div><div class="lvl-step-req">&#128274; Метавселенная &#183; Ранний доступ</div></div></div>
+      </div>
+      <div class="stitle">Настройки</div>
+      <div class="card">
+        <div class="srow"><div class="srow-l"><div class="srow-ico">&#128276;</div><div><div class="srow-lbl">Уведомления</div><div class="srow-sub">Ежедневные напоминания о квестах</div></div></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+        <div class="srow"><div class="srow-l"><div class="srow-ico">&#127757;</div><div><div class="srow-lbl">Публичный профиль</div><div class="srow-sub">Виден другим в рейтинге</div></div></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+        <div class="srow"><div class="srow-l"><div class="srow-ico">&#10024;</div><div><div class="srow-lbl">Анимации</div><div class="srow-sub">Эффекты и переходы</div></div></div><button class="toggle on" onclick="this.classList.toggle('on')"></button></div>
+        <div class="srow"><div class="srow-l"><div class="srow-ico">&#128266;</div><div><div class="srow-lbl">Звуки</div><div class="srow-sub">Звуковые эффекты при квестах</div></div></div><button class="toggle" onclick="this.classList.toggle('on')"></button></div>
+      </div>
+      <button class="btn bo" style="margin-bottom:9px;" onclick="openNmod()">&#9998; Изменить ник</button>
+      <button class="btn bo" style="margin-bottom:9px;" onclick="openShare('Мой профиль в Новом Мире — '+myXP.toLocaleString()+' XP!')">&#128228; Поделиться профилем</button>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="screen" id="screen-premium">
+      <div class="prem-hero">
+        <span class="prem-crown">&#128081;</span>
+        <div class="prem-title">НОВЫЙ МИР PREMIUM</div>
+        <div class="prem-sub">Разблокируй полный потенциал своего путешествия</div>
+        <div class="prem-price" id="premPrice">1 990 &#8381;</div>
+        <div class="prem-period" id="premPeriod">в год &#183; 166 &#8381;/мес</div>
+      </div>
+      <div class="stitle">Выбери план</div>
+      <div class="plan-grid">
+        <div class="plan" onclick="selPlan(this,'299 &#8381;','в месяц','')">
+          <div class="plan-name">Месяц</div>
+          <div class="plan-price">299 &#8381;</div>
+          <div class="plan-period">/ месяц</div>
+        </div>
+        <div class="plan sel" onclick="selPlan(this,'1 990 &#8381;','в год &#183; 166 &#8381;/мес','Экономия 61%')">
+          <div class="plan-name">Год</div>
+          <div class="plan-price">1 990 &#8381;</div>
+          <div class="plan-period">/ год</div>
+          <div class="plan-save">&#128154; Экономия 61%</div>
+        </div>
+      </div>
+      <div class="stitle">Что входит в Premium</div>
+      <div class="feat-list">
+        <div class="feat-row hi"><div class="feat-ico">&#11088;</div><div class="feat-txt"><strong>Уровень 2 — Искатель</strong> — новые квесты и миссии</div></div>
+        <div class="feat-row hi"><div class="feat-ico">&#128302;</div><div class="feat-txt"><strong>Генезис Pro</strong> — расширенный ИИ без ограничений</div></div>
+        <div class="feat-row hi"><div class="feat-ico">&#127984;</div><div class="feat-txt"><strong>Башня Желаний</strong> — приоритетное размещение</div></div>
+        <div class="feat-row"><div class="feat-ico">&#9876;</div><div class="feat-txt">Еженедельные и специальные квесты</div></div>
+        <div class="feat-row"><div class="feat-ico">&#127775;</div><div class="feat-txt">Эксклюзивные Premium-артефакты</div></div>
+        <div class="feat-row"><div class="feat-ico">&#128101;</div><div class="feat-txt">Выделенный профиль в рейтинге</div></div>
+        <div class="feat-row"><div class="feat-ico">&#128228;</div><div class="feat-txt">Ранний доступ к метавселенной</div></div>
+      </div>
+      <button class="btn bg" style="margin-bottom:10px;" onclick="activatePrem()">&#128081; Активировать Premium</button>
+      <button class="btn bo" onclick="go('profile')">Вернуться в профиль</button>
+      <div style="text-align:center;margin-top:12px;font-size:10px;color:var(--muted);line-height:1.6;">Оплата через Telegram Payments &#183; Отмена в любой момент</div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- NAV - scrollable, all screens -->
+  <nav class="nav">
+    <button class="ni on" onclick="go('home')"><span class="nicon">&#127968;</span><span class="nlbl">Главная</span><div class="ndot"></div></button>
+    <button class="ni" onclick="go('wishes')"><span class="nicon">&#10024;</span><span class="nlbl">Желания</span><div class="ndot"></div></button>
+    <button class="ni" onclick="go('tower')"><span class="nicon">&#127984;</span><span class="nlbl">Башня</span><div class="ndot"></div></button>
+    <button class="ni" onclick="go('quests')"><span class="nicon">&#9876;</span><span class="nlbl">Квесты</span><div class="ndot"></div></button>
+    <button class="ni" onclick="go('genesis')"><span class="nicon">&#129302;</span><span class="nlbl">Генезис</span><div class="ndot"></div></button>
+    <button class="ni" onclick="go('map')"><span class="nicon">&#128506;</span><span class="nlbl">Карта</span><div class="ndot"></div></button>
+    <button class="ni" onclick="go('artifacts')"><span class="nicon">&#127775;</span><span class="nlbl">Артефакты</span><div class="ndot"></div></button>
+    <button class="ni" onclick="go('community')"><span class="nicon">&#128101;</span><span class="nlbl">Клан</span><div class="ndot"></div></button>
+    <button class="ni" onclick="go('profile')"><span class="nicon">&#128100;</span><span class="nlbl">Профиль</span><div class="ndot"></div></button>
+    <button class="ni" onclick="go('premium')"><span class="nicon">&#128081;</span><span class="nlbl">Premium</span><div class="ndot"></div></button>
+  </nav>
+
+  <!-- ФИКСИРОВАННОЕ ПОЛЕ ВВОДА ГЕНЕЗИСА — всегда над навигацией -->
+  <div id="genesisInput" style="display:none;position:fixed;bottom:65px;left:50%;transform:translateX(-50%);width:100%;max-width:480px;padding:8px 16px;background:rgba(4,6,15,0.97);border-top:1px solid var(--border);backdrop-filter:blur(20px);z-index:99;box-sizing:border-box;gap:8px;align-items:center;">
+    <input id="cIn" style="flex:1;background:rgba(17,24,56,0.9);border:1px solid rgba(139,92,246,0.5);border-radius:12px;padding:12px 14px;font-family:'Exo 2',sans-serif;font-size:14px;color:var(--text);outline:none;width:0;min-width:0;" placeholder="Напиши Генезису..." onkeypress="if(event.key==='Enter')sendMsg()"/>
+    <button onclick="sendMsg()" style="background:linear-gradient(135deg,var(--violet),var(--blue));border:none;border-radius:12px;width:46px;height:46px;flex-shrink:0;cursor:pointer;font-size:20px;color:#fff;display:flex;align-items:center;justify-content:center;">&#9658;</button>
+  </div>
+</div><!-- /app -->
+
+<script>
+// ── Stars ──
+(function(){
+  var e=document.getElementById('starsEl');
+  for(var i=0;i<90;i++){
+    var s=document.createElement('div');s.className='star';
+    var sz=Math.random()*2.4+0.4;
+    s.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;--d:'+(2+Math.random()*4)+'s;--dl:'+(-Math.random()*6)+'s';
+    e.appendChild(s);
+  }
+})();
+
+// ── State ──
+var myNick='', myXP=2450, myRank=42, wishCount=3, questDone=0, towerCount=1247;
+
+var others=[
+  {nick:'Viktor_K',xp:18450,lvl:'СОЗИДАТЕЛЬ · LVL 3',av:'&#129445;'},
+  {nick:'Anya_M',xp:12300,lvl:'ИСКАТЕЛЬ · LVL 2',av:'&#127769;'},
+  {nick:'Dima_R',xp:9870,lvl:'ИСКАТЕЛЬ · LVL 2',av:'&#128293;'},
+  {nick:'Sergey_P',xp:8200,lvl:'ИСКАТЕЛЬ · LVL 2',av:'&#9889;'},
+  {nick:'Katya_V',xp:6750,lvl:'ИСКАТЕЛЬ · LVL 2',av:'&#127800;'},
+  {nick:'Oleg_T',xp:5500,lvl:'ПУТЕШЕСТВЕННИК · LVL 1',av:'&#127754;'},
+  {nick:'Masha_L',xp:4800,lvl:'ПУТЕШЕСТВЕННИК · LVL 1',av:'&#127919;'},
+  {nick:'Alex_N',xp:4100,lvl:'ПУТЕШЕСТВЕННИК · LVL 1',av:'&#128640;'},
+  {nick:'Irina_S',xp:3300,lvl:'ПУТЕШЕСТВЕННИК · LVL 1',av:'&#128142;'},
+  {nick:'Pavel_G',xp:2900,lvl:'ПУТЕШЕСТВЕННИК · LVL 1',av:'&#127807;'},
+];
+
+// ── localStorage ──
+function save(){
+  try{localStorage.setItem('nm_nick',myNick);localStorage.setItem('nm_xp',myXP);localStorage.setItem('nm_wc',wishCount);localStorage.setItem('nm_qc',questDone);localStorage.setItem('nm_tc',towerCount);}catch(e){}
+}
+function load(){
+  try{
+    var n=localStorage.getItem('nm_nick');
+    if(n&&n.length>=3){
+      myNick=n;
+      myXP=parseInt(localStorage.getItem('nm_xp')||'2450');
+      wishCount=parseInt(localStorage.getItem('nm_wc')||'3');
+      questDone=parseInt(localStorage.getItem('nm_qc')||'0');
+      towerCount=parseInt(localStorage.getItem('nm_tc')||'1247');
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+
+// ── Emoji avatar ──
+function emojiFor(n){
+  var m={'А':'&#127775;','Б':'&#128293;','В':'&#9889;','Г':'&#127754;','Д':'&#127807;','Е':'&#127800;','И':'&#127919;','К':'&#129445;','Л':'&#127769;','М':'&#128302;','Н':'&#128640;','О':'&#127756;','П':'&#10024;','Р':'&#127919;','С':'&#127912;','Т':'&#129419;','У':'&#11088;','Х':'&#127987;','a':'&#127775;','b':'&#128293;','c':'&#9889;','d':'&#127807;','e':'&#127800;','f':'&#128142;','g':'&#127807;','h':'&#127919;','i':'&#127919;','j':'&#129445;','k':'&#127769;','l':'&#128302;','m':'&#128640;','n':'&#127756;','o':'&#10024;','p':'&#127912;','q':'&#129419;','r':'&#11088;','s':'&#127775;','t':'&#128293;','u':'&#9889;','v':'&#127987;','w':'&#128101;','x':'&#127919;','y':'&#127775;','z':'&#128293;'};
+  var c=n[0]||'A';
+  return m[c]||m[c.toLowerCase()]||'&#11088;';
+}
+
+// ── Apply nick to all elements ──
+function applyNick(){
+  var ico=emojiFor(myNick);
+  document.getElementById('hNick').textContent=myNick;
+  document.getElementById('hAv').innerHTML=ico;
+  document.getElementById('gNick').textContent=myNick;
+  document.getElementById('myNick').textContent=myNick;
+  document.getElementById('myAv').innerHTML=ico;
+  document.getElementById('profNick').textContent=myNick;
+  document.getElementById('profAv').innerHTML=ico;
+  document.getElementById('refCode').textContent='NM-'+myNick.toUpperCase().slice(0,8);
+}
+
+// ── Update all dynamic counters ──
+function updateUI(){
+  var xpStr=myXP.toLocaleString('ru');
+  document.getElementById('hXP').innerHTML='&#9889; '+xpStr+' XP';
+  document.getElementById('hWC').textContent=wishCount;
+  document.getElementById('hQC').textContent=questDone;
+  document.getElementById('wCount').textContent=wishCount;
+  document.getElementById('myXPS').textContent=xpStr;
+  document.getElementById('myQS').textContent=questDone;
+  document.getElementById('myWS').textContent=wishCount;
+  document.getElementById('profXpV').textContent=xpStr;
+  document.getElementById('profQV').textContent=questDone;
+  document.getElementById('profWV').textContent=wishCount;
+  document.getElementById('profXpC').textContent=xpStr+' XP';
+  var pct=Math.min(100,Math.round((myXP/5000)*100));
+  document.getElementById('profBar').style.width=pct+'%';
+  document.getElementById('xprBar').style.width=pct+'%';
+  document.getElementById('xprVal').textContent=myXP.toLocaleString('ru')+' / 5 000 XP';
+  document.getElementById('xprLeft').textContent='+'+(Math.max(0,5000-myXP)).toLocaleString('ru')+' XP';
+  // profile rank
+  var pr=document.getElementById('profRank');
+  if(pr)pr.textContent='#'+myRank;
+  // map progress
+  var mq=document.getElementById('map_q');if(mq)mq.textContent=Math.min(questDone,7)+' / 7';
+  var mqb=document.getElementById('mapQBar');if(mqb)mqb.style.width=Math.min(100,Math.round(questDone/7*100))+'%';
+  // Quest pohod progress
+  var p=Math.min(100,Math.round((questDone/7)*100));
+  var pb=document.getElementById('pohodBar');
+  if(pb)pb.style.width=p+'%';
+  var pt=document.getElementById('pohodTxt');
+  if(pt)pt.textContent=Math.min(questDone,7)+' из 7 дней';
+}
+
+// ── Nick validation ──
+function chkNick(){
+  var v=document.getElementById('obIn').value.trim();
+  var h=document.getElementById('obHint');
+  var b=document.getElementById('obBtn');
+  if(!v){h.textContent='От 3 до 18 символов — буквы, цифры и _';h.className='ob-hint';b.disabled=true;return;}
+  if(v.length<3){h.textContent='Слишком короткий (мин. 3 символа)';h.className='ob-hint err';b.disabled=true;return;}
+  if(/\s/.test(v)){h.textContent='Пробелы не допускаются';h.className='ob-hint err';b.disabled=true;return;}
+  h.textContent='Отличный ник!';h.className='ob-hint ok';b.disabled=false;
+}
+
+// ── Start app ──
+function startApp(){
+  var v=document.getElementById('obIn').value.trim();
+  if(v.length<3)return;
+  myNick=v;
+  launch();
+}
+
+function launch(){
+  applyNick();
+  updateUI();
+  renderLB();
+  document.getElementById('ob').classList.add('gone');
+  document.getElementById('app').style.display='flex';
+}
+
+// ── Navigation (single clean function) ──
+var navMap={home:0,wishes:1,tower:2,quests:3,genesis:4,map:5,artifacts:6,community:7,profile:8,premium:9};
+
+function go(n){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  document.querySelectorAll('.ni').forEach(function(i){i.classList.remove('on');});
+  var sc=document.getElementById('screen-'+n);
+  if(sc)sc.classList.add('active');
+  var idx=navMap[n];
+  if(idx!==undefined&&idx>=0){
+    var navBtns=document.querySelectorAll('.ni');
+    if(navBtns[idx])navBtns[idx].classList.add('on');
+  }
+  // Показываем/скрываем фиксированное поле ввода Генезиса
+  var fixedInput = document.getElementById('genesisInput');
+  if(fixedInput) fixedInput.style.display = (n==='genesis') ? 'flex' : 'none';
+  if(n!=='genesis') document.getElementById('content').scrollTop=0;
+  if(n==='community')renderLB();
+  if(n==='profile')updateUI();
+}
+
+// ── Leaderboard ──
+function renderLB(){
+  var full=others.map(function(p){return{nick:p.nick,xp:p.xp,lvl:p.lvl,av:p.av};});
+  full.push({nick:myNick,xp:myXP,lvl:'ПУТЕШЕСТВЕННИК · LVL 1',av:emojiFor(myNick),isMe:true});
+  full.sort(function(a,b){return b.xp-a.xp;});
+  var idx=full.findIndex(function(p){return p.isMe;});
+  myRank=idx+1;
+  document.getElementById('myRN').textContent='#'+myRank;
+  var lb=document.getElementById('lb');lb.innerHTML='';
+  var medals=['&#129351;','&#129352;','&#129353;'];
+  full.slice(0,10).forEach(function(p,i){lb.appendChild(mkRow(p,i+1,medals[i]||null,!!p.isMe));});
+  if(myRank>10){
+    var sep=document.createElement('div');
+    sep.style.cssText='text-align:center;color:var(--muted);font-size:12px;padding:7px 0;letter-spacing:2px;';
+    sep.textContent='· · ·';
+    lb.appendChild(sep);
+    lb.appendChild(mkRow(full[idx],myRank,null,true));
+  }
+}
+
+function mkRow(p,pos,medal,isMe){
+  var d=document.createElement('div');
+  d.className='ri'+(isMe?' you':'');
+  var nc='rnum'+(pos===1?' g':pos===2?' s':pos===3?' b3':isMe?' me':'');
+  d.innerHTML='<div class="'+nc+'">'+pos+'</div>'
+    +'<div class="rav'+(isMe?' you':'')+'">'+p.av+'</div>'
+    +'<div class="rinfo"><div class="rname'+(isMe?' me':'')+'">'+(isMe?'&#11088; '+p.nick+' (Ты)':p.nick)+'</div><div class="rlvl">'+p.lvl+'</div></div>'
+    +(medal?'<div class="rmed">'+medal+'</div>':'')
+    +'<div class="rxp">'+p.xp.toLocaleString('ru')+'</div>';
+  return d;
+}
+
+// ── Nick modal ──
+function openNmod(){
+  document.getElementById('nmodIn').value=myNick;
+  document.getElementById('nmodHint').textContent='От 3 до 18 символов';
+  document.getElementById('nmodSave').disabled=false;
+  document.getElementById('nmod').classList.add('open');
+}
+function closeNmod(){document.getElementById('nmod').classList.remove('open');}
+function chkNmod(){
+  var v=document.getElementById('nmodIn').value.trim();
+  var ok=v.length>=3&&!/\s/.test(v);
+  document.getElementById('nmodHint').textContent=ok?'Можно сохранить!':'От 3 символов, без пробелов';
+  document.getElementById('nmodSave').disabled=!ok;
+}
+function saveNick(){
+  var v=document.getElementById('nmodIn').value.trim();
+  if(v.length<3)return;
+  myNick=v;applyNick();renderLB();closeNmod();save();
+  toast('Ник обновлён: '+myNick+' &#10022;');
+}
+
+// ── Wishes ──
+var catSel='Здоровье', wfOpen=false;
+var catTagMap={Здоровье:'th',Финансы:'tf',Отношения:'tf',Творчество:'tc',Саморазвитие:'ts',Миссия:'tm'};
+var catIcoMap={Здоровье:'&#128154;',Финансы:'&#128176;',Отношения:'&#10084;',Творчество:'&#127912;',Саморазвитие:'&#129504;',Миссия:'&#127775;'};
+
+function toggleWF(){
+  wfOpen=!wfOpen;
+  document.getElementById('wishForm').classList.toggle('vis',wfOpen);
+  document.getElementById('addWBtn').textContent=wfOpen?'&#215; Закрыть форму':'&#10022; Создать новое желание';
+}
+function selCat(el,c){
+  document.querySelectorAll('.cb').forEach(function(b){b.classList.remove('sel');});
+  el.classList.add('sel');catSel=c;
+}
+function addWish(){
+  var txt=document.getElementById('wTxt').value.trim();
+  var step=document.getElementById('wStep').value.trim();
+  if(!txt){toast('Опиши своё желание');return;}
+  var tag=catTagMap[catSel]||'ts';
+  var d=document.createElement('div');d.className='wi';
+  d.innerHTML='<div style="flex:1;"><span class="wtag '+tag+'">'+catSel+'</span>'
+    +'<div style="font-size:13px;font-weight:600;color:var(--text);margin-top:6px;">'+txt+'</div>'
+    +(step?'<div style="font-size:11px;color:var(--dim);margin-top:3px;">&#8594; '+step+'</div>':'')
+    +'</div><div style="font-size:18px;cursor:pointer;" onclick="togWD(this)">&#9634;</div>';
+  document.getElementById('wishList').prepend(d);
+  wishCount++;
+  // add to tower list
+  var tw=document.createElement('div');tw.className='twish';
+  tw.innerHTML='<div class="twick">'+(catIcoMap[catSel]||'&#127775;')+'</div>'
+    +'<div class="twtext">'+txt+'</div><div class="twdate">Сейчас</div>';
+  document.getElementById('towerList').prepend(tw);
+  towerCount++;
+  document.getElementById('twCount').textContent=towerCount.toLocaleString('ru');
+  document.getElementById('twLC').textContent=parseInt(document.getElementById('twLC').textContent)+1;
+  document.getElementById('wTxt').value='';document.getElementById('wGoal').value='';document.getElementById('wStep').value='';
+  updateUI();save();toggleWF();
+  toast('&#127775; Желание зафиксировано!');
+}
+function togWD(el){
+  var done=el.innerHTML.indexOf('9989')>-1;
+  el.innerHTML=done?'&#9634;':'&#9989;';
+  el.closest('.wi').style.opacity=done?'1':'0.55';
+}
+
+// ── Tower ──
+function addToTower(){
+  var items=document.getElementById('wishList').querySelectorAll('.wi');
+  if(!items.length){toast('Сначала создай желание!');go('wishes');return;}
+  var txt='';
+  for(var i=0;i<items.length;i++){
+    var chk=items[i].querySelector('[onclick*=togWD]');
+    if(chk&&chk.innerHTML.indexOf('9989')<0){
+      var t=items[i].querySelector('[style*="font-size:13px"]');
+      if(t){txt=t.textContent;break;}
+    }
+  }
+  if(!txt){var t=items[0].querySelector('[style*="font-size:13px"]');if(t)txt=t.textContent;}
+  if(txt){
+    var tw=document.createElement('div');tw.className='twish';
+    tw.innerHTML='<div class="twick">&#127775;</div><div class="twtext">'+txt+'</div><div class="twdate">Сейчас</div>';
+    document.getElementById('towerList').prepend(tw);
+    towerCount++;
+    document.getElementById('twCount').textContent=towerCount.toLocaleString('ru');
+    document.getElementById('twLC').textContent=parseInt(document.getElementById('twLC').textContent)+1;
+    save();toast('&#127984; Желание вознесено в Башню!');
+  }
+}
+
+// ── Quest tabs ──
+function swQt(tab,qid){
+  document.querySelectorAll('.qtb').forEach(function(b){b.classList.remove('on');});tab.classList.add('on');
+  ['qd','qw','qs'].forEach(function(id){document.getElementById(id).style.display=id===qid?'block':'none';});
+}
+
+// ── Complete quest (XP animation) ──
+function doneQ(btn,xpAmt){
+  var card=btn.closest('.qcard');
+  var bar=card.querySelector('.pf');
+  if(bar)bar.style.width='100%';
+  btn.disabled=true;btn.innerHTML='&#9989;';btn.style.opacity='.5';
+  setTimeout(function(){card.classList.add('done');},600);
+  myXP+=xpAmt;questDone++;
+  updateUI();save();
+  // XP popup
+  var pop=document.createElement('div');pop.className='xp-pop';pop.textContent='+'+xpAmt+' XP';
+  var r=btn.getBoundingClientRect();
+  pop.style.cssText='top:'+(r.top+window.scrollY-20)+'px;left:'+(r.left+r.width/2-30)+'px;';
+  document.body.appendChild(pop);
+  setTimeout(function(){pop.remove();},1500);
+  toast('&#9889; +'+xpAmt+' XP — квест выполнен!');
+}
+
+// ── Genesis ──
+// ── Chat history for Генезис ──
+var chatHistory = [];
+
+function sendQ(q) {
+  document.getElementById('cIn').value = q;
+  sendMsg();
+}
+
+async function sendMsg() {
+  var inp = document.getElementById('cIn');
+  var txt = inp.value.trim();
+  if (!txt) return;
+
+  var win = document.getElementById('chatWin');
+  inp.value = '';
+  inp.disabled = true;
+  document.querySelector('.snd').disabled = true;
+
+  // User bubble
+  var u = document.createElement('div');
+  u.className = 'cmsg u';
+  u.innerHTML = '<div class="bub bu">' + txt + '</div>';
+  win.appendChild(u);
+  win.scrollTop = win.scrollHeight;
+
+  // Typing indicator
+  var td = document.createElement('div');
+  td.className = 'cmsg a';
+  td.innerHTML = '<div><div class="ainame">ГЕНЕЗИС</div><div class="bub ba"><div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div></div>';
+  win.appendChild(td);
+  win.scrollTop = win.scrollHeight;
+
+  // Add to history
+  chatHistory.push({ role: 'user', content: txt });
+
+  var systemPrompt = 'Ты — Генезис, ИИ-проводник приложения «Новый Мир — Программатор Желаний». '
+    + 'Ты помогаешь людям осознанно формулировать желания, превращать их в цели и выполнять квесты развития. '
+    + 'Контекст пользователя: ник — ' + myNick + ', XP — ' + myXP + ', выполнено квестов — ' + questDone + ' из 7 для Уровня 2, желаний — ' + wishCount + '. '
+    + 'Отвечай на русском, тепло и вдохновляюще, коротко (2-4 предложения). '
+    + 'Используй эмодзи умеренно. Не повторяй один и тот же ответ.';
+
+  try {
+    var res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 300,
+        system: systemPrompt,
+        messages: chatHistory
+      })
+    });
+
+    var data = await res.json();
+    var reply = (data.content && data.content[0] && data.content[0].text)
+      ? data.content[0].text
+      : 'Прости, не могу ответить прямо сейчас. Попробуй ещё раз! ✦';
+
+    chatHistory.push({ role: 'assistant', content: reply });
+    // Keep history short
+    if (chatHistory.length > 20) chatHistory = chatHistory.slice(-20);
+
+    td.remove();
+    var a = document.createElement('div');
+    a.className = 'cmsg a';
+    a.innerHTML = '<div><div class="ainame">ГЕНЕЗИС</div><div class="bub ba">' + reply + '</div></div>';
+    win.appendChild(a);
+
+  } catch (err) {
+    td.remove();
+    var a = document.createElement('div');
+    a.className = 'cmsg a';
+    a.innerHTML = '<div><div class="ainame">ГЕНЕЗИС</div><div class="bub ba">Нет связи с сервером. Проверь интернет и попробуй снова. ✦</div></div>';
+    win.appendChild(a);
+  }
+
+  win.scrollTop = win.scrollHeight;
+  inp.disabled = false;
+  document.querySelector('.snd').disabled = false;
+  inp.focus();
+}
+
+// ── Share ──
+function openShare(txt){
+  document.getElementById('shareTxt').textContent=txt;
+  document.getElementById('shareMod').classList.add('open');
+}
+function closeShare(){document.getElementById('shareMod').classList.remove('open');}
+function doShare(type){
+  var txt=document.getElementById('shareTxt').textContent;
+  var url=window.location.href.split('?')[0]+'?ref=NM-'+myNick.toUpperCase().slice(0,8);
+  var full=txt+' '+url;
+  if(type==='copy'){
+    if(navigator.clipboard){navigator.clipboard.writeText(full).then(function(){toast('Скопировано! &#128203;');closeShare();});}
+    else{toast('Ссылка: '+url);closeShare();}
+  }else if(type==='telegram'){window.open('https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(txt),'_blank');closeShare();}
+  else if(type==='vk'){window.open('https://vk.com/share.php?url='+encodeURIComponent(url)+'&title='+encodeURIComponent(txt),'_blank');closeShare();}
+  else if(type==='whatsapp'){window.open('https://wa.me/?text='+encodeURIComponent(full),'_blank');closeShare();}
+}
+
+// ── Premium ──
+function selPlan(el,price,period,sv){
+  document.querySelectorAll('.plan').forEach(function(p){p.classList.remove('sel');});
+  el.classList.add('sel');
+  document.getElementById('premPrice').innerHTML=price;
+  document.getElementById('premPeriod').innerHTML=period;
+}
+function activatePrem(){
+  toast('&#128081; Premium активирован! Уровень 2 разблокирован!');
+  save();
+  setTimeout(function(){go('home');},1800);
+}
+
+// ── Toast ──
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.innerHTML=msg;t.style.opacity='1';
+  clearTimeout(t._t);t._t=setTimeout(function(){t.style.opacity='0';},2600);
+}
+
+// ── AUTO-INIT ──
+if(load()&&myNick){
+  launch();
+}
+</script>
+</body>
+</html>
